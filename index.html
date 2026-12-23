@@ -1,0 +1,554 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ancient Wars | Roblox</title>
+<meta name="description" content="Ancient Wars is a Roman-era Roblox battle game. Play now, join the Legion, read the rules and follow updates.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap">
+<style>
+  :root {
+    --bg: #050505;
+    --bg-2: #0b0b0b;
+    --gold: #C9A45C;
+    --gold-dim: rgba(201, 164, 92, 0.35);
+    --red: #6B0F12;
+    --red-hi: #8E1A1D;
+    --text: #E9E4D8;
+    --muted: #8D877B;
+    --serif: 'Cinzel', 'Times New Roman', serif;
+    --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; line-height: 1.2; letter-spacing: 0.04em; }
+  p { margin: 0; }
+  button { font: inherit; }
+  .wrap { width: min(1120px, 92vw); margin: 0 auto; }
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--gold-dim), transparent); border: 0; margin: 0; }
+  .eyebrow { font-family: var(--serif); font-size: 0.75rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); }
+  .section { padding: clamp(80px, 12vw, 150px) 0; }
+  .section-head { text-align: center; margin-bottom: clamp(40px, 6vw, 70px); }
+  .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-top: 14px; color: var(--text); }
+  .section-head .orn { width: 60px; margin: 26px auto 0; height: 1px; background: var(--gold); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 52px; padding: 0 34px;
+    font-family: var(--serif); font-size: 0.9rem; letter-spacing: 0.22em; text-transform: uppercase;
+    border: 1px solid var(--gold); color: var(--gold); background: transparent;
+    cursor: pointer; transition: background-color .3s ease, color .3s ease;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--gold); color: var(--bg); outline: none; }
+  .btn-primary { background: var(--red); border-color: var(--red-hi); color: var(--text); }
+  .btn-primary:hover, .btn-primary:focus-visible { background: var(--red-hi); color: var(--text); }
+  .btn-xl { min-height: 64px; padding: 0 56px; font-size: 1rem; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(5, 5, 5, 0.97);
+    border-bottom: 1px solid var(--gold-dim);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .logo img { height: 44px; width: auto; }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a {
+    font-family: var(--serif); font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--text); padding: 6px 0; border-bottom: 1px solid transparent;
+    transition: color .3s ease, border-color .3s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible { color: var(--gold); border-color: var(--gold); outline: none; }
+
+  /* Hero */
+  .hero { padding: clamp(60px, 9vw, 120px) 0 clamp(80px, 10vw, 130px); }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
+  .hero-copy .eyebrow { margin-bottom: 22px; }
+  .hero-copy h1 { font-size: clamp(2.6rem, 7vw, 5rem); color: var(--text); }
+  .hero-copy h1 span { color: var(--gold); }
+  .hero-copy .lead { margin-top: 26px; max-width: 46ch; color: var(--muted); font-size: 1.05rem; }
+  .hero-cta { margin-top: 44px; }
+
+  /* Slider */
+  .slider {
+    position: relative; width: 100%; aspect-ratio: 16 / 10;
+    border: 1px solid var(--gold-dim); background: var(--bg-2);
+    overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  }
+  .slide {
+    position: absolute; inset: 0; margin: 0;
+    opacity: 0; transition: opacity .8s ease;
+  }
+  .slide.is-active { opacity: 1; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; }
+  .dots { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; justify-content: center; gap: 10px; }
+  .dot {
+    width: 28px; height: 2px; border: 0; padding: 0; background: rgba(233,228,216,.3);
+    cursor: pointer; transition: background-color .4s ease;
+  }
+  .dot[aria-current="true"] { background: var(--gold); }
+
+  /* Stats */
+  .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--gold-dim); border-bottom: 1px solid var(--gold-dim); }
+  .stat { padding: 44px 16px; text-align: center; border-left: 1px solid var(--gold-dim); }
+  .stat:first-child { border-left: 0; }
+  .stat-label { font-family: var(--serif); font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
+  .stat-value { font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--text); margin-top: 12px; font-variant-numeric: tabular-nums; }
+  .stat-group { font-family: var(--serif); font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0; }
+  .stats-note { text-align: center; margin-top: 26px; font-size: 0.8rem; color: var(--muted); }
+
+  /* Join */
+  .join { text-align: center; }
+  .join p { color: var(--muted); max-width: 52ch; margin: 0 auto 40px; }
+  .join-actions { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+
+  /* Rules */
+  .rules { list-style: none; padding: 0; margin: 0; max-width: 820px; margin-inline: auto; }
+  .rules li { display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 34px 0; border-top: 1px solid var(--gold-dim); }
+  .rules li:last-child { border-bottom: 1px solid var(--gold-dim); }
+  .rule-num { font-family: var(--serif); font-size: 1.8rem; color: var(--gold); line-height: 1; }
+  .rule-title { font-family: var(--serif); font-size: 1.1rem; letter-spacing: 0.08em; color: var(--text); margin-bottom: 8px; }
+  .rule-text { color: var(--muted); }
+  .report { text-align: center; margin-top: 70px; }
+  .report p { color: var(--muted); margin-bottom: 30px; }
+
+  /* Footer */
+  footer { padding: 46px 0; text-align: center; font-size: 0.8rem; color: var(--muted); }
+  footer .logo-small { font-family: var(--serif); letter-spacing: 0.3em; color: var(--gold); font-size: 0.8rem; margin-bottom: 10px; }
+
+  /* Dialog */
+  dialog {
+    width: min(640px, 92vw); max-height: 82vh; padding: 0;
+    background: var(--bg-2); color: var(--text);
+    border: 1px solid var(--gold); margin: auto;
+  }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.82); }
+  .dlg-head { display: flex; justify-content: space-between; align-items: center; padding: 26px 32px; border-bottom: 1px solid var(--gold-dim); }
+  .dlg-head h2 { font-size: 1.4rem; color: var(--gold); }
+  .dlg-close { background: none; border: 0; color: var(--text); font-size: 1.8rem; line-height: 1; cursor: pointer; padding: 4px 8px; }
+  .dlg-close:hover, .dlg-close:focus-visible { color: var(--gold); outline: none; }
+  .dlg-body { padding: 10px 32px 34px; overflow-y: auto; max-height: calc(82vh - 90px); }
+  .update { padding: 26px 0; border-bottom: 1px solid var(--gold-dim); }
+  .update:last-child { border-bottom: 0; }
+  .update-meta { font-family: var(--serif); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .update h3 { font-size: 1.15rem; margin: 8px 0 12px; color: var(--text); }
+  .update ul { margin: 0; padding-left: 20px; color: var(--muted); }
+  .update li { margin-bottom: 4px; }
+
+  /* Reveal (IntersectionObserver, transform + opacity only) */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  :focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { order: -1; }
+    .hero-copy { text-align: center; }
+    .hero-copy .lead { margin-inline: auto; }
+    .hero-cta { display: flex; justify-content: center; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat { border-left: 0; border-bottom: 1px solid var(--gold-dim); }
+    .stat:nth-child(odd) { border-right: 1px solid var(--gold-dim); }
+    .stat:nth-child(5) { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
+    .stat:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+    .stat:nth-child(4) { border-bottom: 1px solid var(--gold-dim); }
+  }
+  @media (max-width: 560px) {
+    .nav-links { gap: 20px; }
+    .nav-links a { font-size: 0.7rem; letter-spacing: 0.18em; }
+    .btn-xl { width: 100%; padding: 0 20px; }
+    .join-actions .btn { width: 100%; }
+    .rules li { grid-template-columns: 1fr; gap: 10px; }
+    .dlg-head, .dlg-body { padding-left: 22px; padding-right: 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Ancient Wars home">
+      <img src="logo.png" alt="Ancient Wars" width="176" height="44">
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#stats">Stats</a>
+      <a href="#rules">Rules</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-visual">
+        <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Ancient Wars screenshots">
+          <figure class="slide is-active" data-index="0" aria-roledescription="slide" aria-label="1 of 4">
+            <img src="thumb1.png" alt="Ancient Wars screenshot 1" width="1280" height="800" fetchpriority="high" decoding="async">
+          </figure>
+          <figure class="slide" data-index="1" aria-roledescription="slide" aria-label="2 of 4">
+            <img src="thumb2.png" alt="Ancient Wars screenshot 2" width="1280" height="800" loading="lazy" decoding="async">
+          </figure>
+          <figure class="slide" data-index="2" aria-roledescription="slide" aria-label="3 of 4">
+            <img src="thumb3.jpg" alt="Ancient Wars screenshot 3" width="1280" height="800" loading="lazy" decoding="async">
+          </figure>
+          <figure class="slide" data-index="3" aria-roledescription="slide" aria-label="4 of 4">
+            <img src="thumb4.png" alt="Ancient Wars screenshot 4" width="1280" height="800" loading="lazy" decoding="async">
+          </figure>
+          <div class="dots" id="dots" role="group" aria-label="Choose slide"></div>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">Rise of the Empire</p>
+        <h1>Ancient <span>Wars</span></h1>
+        <p class="lead">Raise your banner, forge your legion and march across the battlefields of the ancient world. Command formations, claim territory and write your name into history.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-xl" href="https://www.roblox.com/share?code=6e16c0c95d0ede4f9ee7ca7c9f8472cb&type=ExperienceDetails&stamp=1798039872843" target="_blank" rel="noopener">Play Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="section" id="stats">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Live</p>
+        <h2>The Legion Grows</h2>
+        <div class="orn"></div>
+      </div>
+
+      <div class="stats-grid reveal">
+        <div class="stat">
+          <p class="stat-label">Active Players</p>
+          <p class="stat-value" id="rbxPlaying">—</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Total Visits</p>
+          <p class="stat-value" id="rbxVisits">—</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Likes</p>
+          <p class="stat-value" id="rbxLikes">—</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Discord Members</p>
+          <p class="stat-value" id="dcMembers">—</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Discord Online</p>
+          <p class="stat-value" id="dcOnline">—</p>
+        </div>
+      </div>
+      <p class="stats-note">Roblox and Discord figures refresh every 60 seconds. "—" means data is unavailable.</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="section join">
+    <div class="wrap reveal">
+      <p class="eyebrow">Community</p>
+      <h2 style="font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.6rem);margin:14px 0 26px;">Stand With Your Brothers</h2>
+      <p>Join the Discord to find allies, share strategies, receive announcements and prepare for the next campaign.</p>
+      <div class="join-actions">
+        <a class="btn" href="https://discord.gg/ASfmr9t9f" target="_blank" rel="noopener">Join the Legion</a>
+        <button class="btn" type="button" id="openUpdates" aria-haspopup="dialog" aria-controls="updatesDialog">Update Log</button>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="section" id="rules">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Code of Conduct</p>
+        <h2>Game Rules</h2>
+        <div class="orn"></div>
+      </div>
+
+      <ol class="rules reveal">
+        <li>
+          <span class="rule-num">I</span>
+          <div>
+            <h3 class="rule-title">No Cheating or Exploiting</h3>
+            <p class="rule-text">No hacks, scripts or bug abuse.</p>
+          </div>
+        </li>
+        <li>
+          <span class="rule-num">II</span>
+          <div>
+            <h3 class="rule-title">Respect Everyone</h3>
+            <p class="rule-text">No harassment, bullying, hate speech or discrimination.</p>
+          </div>
+        </li>
+        <li>
+          <span class="rule-num">III</span>
+          <div>
+            <h3 class="rule-title">Keep It Appropriate</h3>
+            <p class="rule-text">No explicit or sexual content.</p>
+          </div>
+        </li>
+        <li>
+          <span class="rule-num">IV</span>
+          <div>
+            <h3 class="rule-title">No Spamming or Advertising</h3>
+            <p class="rule-text">Keep chat and channels free of unsolicited promotion.</p>
+          </div>
+        </li>
+        <li>
+          <span class="rule-num">V</span>
+          <div>
+            <h3 class="rule-title">Follow Roblox Terms of Use and Community Standards</h3>
+            <p class="rule-text">No scams, sharing personal info or ban evading.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="report reveal">
+        <p>Witnessed a violation? Bring it to the magistrates.</p>
+        <a class="btn" href="https://discord.com/channels/1552132420566913034/1553323661698801714" target="_blank" rel="noopener">Report Player</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<hr class="divider">
+<footer>
+  <p class="logo-small">ANCIENT WARS</p>
+  <p>Not affiliated with Roblox Corporation.</p>
+</footer>
+
+<dialog id="updatesDialog" aria-labelledby="updatesTitle">
+  <div class="dlg-head">
+    <h2 id="updatesTitle">Update Log</h2>
+    <button class="dlg-close" type="button" aria-label="Close" id="closeUpdates">&times;</button>
+  </div>
+  <div class="dlg-body" id="updatesList"></div>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Update log: add new entries at the top ---------- */
+  const UPDATES = [
+    {
+      version: "v1 - Beta",
+      date: "Beta Launch",
+      title: "The First Campaign Begins",
+      notes: [
+        "Initial beta release of Ancient Wars",
+        "Battlefield formations and unit command",
+        "Core territory and legion systems",
+        "Community Discord and report channels opened"
+      ]
+    }
+  ];
+
+  /* ---------- Config ---------- */
+  const PLAY_URL = "https://www.roblox.com/share?code=6e16c0c95d0ede4f9ee7ca7c9f8472cb&type=ExperienceDetails&stamp=1798039872843";
+  const DISCORD_API = "https://discord.com/api/v9/invites/ASfmr9t9f?with_counts=true";
+  const UNIVERSE_PLACE_API = "https://apis.roproxy.com/universes/v1/places/101210521573147/universe";
+  const GAMES_API = "https://games.roproxy.com/v1/games?universeIds=";
+  const VOTES_API = "https://games.roproxy.com/v1/games/votes?universeIds=";
+  const REFRESH_MS = 60000;
+  const SLIDE_MS = 2000;
+
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => (typeof n === "number" && isFinite(n)) ? n.toLocaleString("en-US") : "\u2014";
+
+  /* ---------- Updates popup ---------- */
+  (function buildUpdates() {
+    const list = $("updatesList");
+    const frag = document.createDocumentFragment();
+    UPDATES.forEach((u) => {
+      const art = document.createElement("article");
+      art.className = "update";
+      const meta = document.createElement("p");
+      meta.className = "update-meta";
+      meta.textContent = u.version + (u.date ? " \u00B7 " + u.date : "");
+      const h = document.createElement("h3");
+      h.textContent = u.title || u.version;
+      const ul = document.createElement("ul");
+      (u.notes || []).forEach((t) => {
+        const li = document.createElement("li");
+        li.textContent = t;
+        ul.appendChild(li);
+      });
+      art.append(meta, h, ul);
+      frag.appendChild(art);
+    });
+    list.appendChild(frag);
+  })();
+
+  const dialog = $("updatesDialog");
+  $("openUpdates").addEventListener("click", () => {
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+  });
+  $("closeUpdates").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+
+  /* ---------- Play button ---------- */
+  document.querySelectorAll('a[href*="roblox.com/share"]').forEach((a) => a.href = PLAY_URL);
+
+  /* ---------- Slider ---------- */
+  (function slider() {
+    const root = $("slider");
+    const slides = Array.from(root.querySelectorAll(".slide"));
+    const dotsWrap = $("dots");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let current = 0, timer = null, visible = true, startX = null, startY = null;
+
+    const dots = slides.map((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "dot";
+      b.setAttribute("aria-label", "Show slide " + (i + 1));
+      b.addEventListener("click", () => { show(i); restart(); });
+      dotsWrap.appendChild(b);
+      return b;
+    });
+
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((s, idx) => {
+        const on = idx === current;
+        s.classList.toggle("is-active", on);
+        s.setAttribute("aria-hidden", on ? "false" : "true");
+      });
+      dots.forEach((d, idx) => d.setAttribute("aria-current", idx === current ? "true" : "false"));
+    }
+
+    function next() { show(current + 1); }
+
+    function start() {
+      if (timer) return;
+      if (!visible || slides.length < 2) return;
+      timer = setInterval(next, SLIDE_MS);
+    }
+    function stop() { clearInterval(timer); timer = null; }
+    function restart() { stop(); start(); }
+
+    document.addEventListener("visibilitychange", () => {
+      visible = !document.hidden;
+      visible ? start() : stop();
+    });
+
+    root.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+      stop();
+    }, { passive: true });
+
+    root.addEventListener("touchend", (e) => {
+      if (startX === null) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - startX, dy = t.clientY - startY;
+      startX = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        show(dx < 0 ? current + 1 : current - 1);
+      }
+      start();
+    }, { passive: true });
+
+    show(0);
+    start();
+  })();
+
+  /* ---------- Reveal on view (IntersectionObserver, no scroll listeners) ---------- */
+  (function reveal() {
+    const items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { items.forEach((el) => el.classList.add("is-visible")); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add("is-visible");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach((el) => io.observe(el));
+  })();
+
+  /* ---------- Live data ---------- */
+  async function getJSON(url) {
+    const res = await fetch(url, { headers: { "Accept": "application/json" }, cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }
+
+  function setText(id, value) { $(id).textContent = value; }
+
+  async function loadDiscord() {
+    try {
+      const d = await getJSON(DISCORD_API);
+      setText("dcMembers", fmt(d.approximate_member_count));
+      setText("dcOnline", fmt(d.approximate_presence_count));
+    } catch (e) {
+      setText("dcMembers", "\u2014");
+      setText("dcOnline", "\u2014");
+    }
+  }
+
+  async function loadRoblox() {
+    try {
+      const u = await getJSON(UNIVERSE_PLACE_API);
+      const id = u && u.universeId;
+      if (!id) throw new Error("no universe");
+
+      const [games, votes] = await Promise.allSettled([
+        getJSON(GAMES_API + id),
+        getJSON(VOTES_API + id)
+      ]);
+
+      const g = games.status === "fulfilled" && games.value.data && games.value.data[0];
+      setText("rbxPlaying", g ? fmt(g.playing) : "\u2014");
+      setText("rbxVisits", g ? fmt(g.visits) : "\u2014");
+
+      const v = votes.status === "fulfilled" && votes.value.data && votes.value.data[0];
+      setText("rbxLikes", v ? fmt(v.upVotes) : "\u2014");
+    } catch (e) {
+      setText("rbxPlaying", "\u2014");
+      setText("rbxVisits", "\u2014");
+      setText("rbxLikes", "\u2014");
+    }
+  }
+
+  function refreshAll() { loadRoblox(); loadDiscord(); }
+
+  // Load after the page has rendered, then refresh every 60 s (paused while hidden).
+  window.addEventListener("load", () => {
+    setTimeout(refreshAll, 0);
+    setInterval(() => { if (!document.hidden) refreshAll(); }, REFRESH_MS);
+  });
+})();
+</script>
+</body>
+</html>
